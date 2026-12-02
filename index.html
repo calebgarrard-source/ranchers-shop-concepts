@@ -98,6 +98,23 @@ h2 { margin: 0; font: 700 40px/.92 var(--display); text-transform: uppercase; le
 .callout { display: inline-block; background: var(--red); color: var(--bone); font: 700 34px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; padding: .14em .38em .1em; transform: skewX(-10deg); }
 .callout span { display: inline-block; transform: skewX(10deg); }
 @media (prefers-reduced-motion: reduce) { .card, .open svg, .lp-row a { transition: none; } .card:hover { transform: none; } }
+/* the landing-page template: a wide panel above the concepts, copy beside a strip of its phone screens */
+.tpl { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-areas: "copy shot"; margin-bottom: 44px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--red); }
+.tpl-copy { grid-area: copy; display: grid; gap: 16px; align-content: center; padding: 28px 26px 30px; }
+.tpl .meta .label.k { font-size: 11px; color: var(--muted); }
+.tpl h2 { font-size: clamp(38px, 5.4vw, 60px); }
+.tpl-copy > p { margin: 0; max-width: 60ch; color: var(--muted); }
+.tpl-copy > p.ext { font-size: 13px; color: var(--strong); }
+.tpl-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.tpl-links a { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); color: var(--strong); text-decoration: none; font-size: 11px; transition: background-color .2s, color .2s, border-color .2s; }
+.tpl-links a:hover { background: var(--strong); color: var(--card); border-color: var(--strong); }
+.tpl-links a:focus-visible, .tpl .open:focus-visible, .tpl-shot:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.tpl .open { text-decoration: none; }
+.tpl .open:hover svg { transform: translateX(4px); }
+.tpl-shot { grid-area: shot; display: flex; align-items: center; background: #e7e4dd; border-left: 1px solid var(--line); overflow: hidden; }
+.tpl-shot img { width: 100%; height: auto; display: block; }
+@media (max-width: 960px) { .tpl { grid-template-columns: minmax(0, 1fr); grid-template-areas: "shot" "copy"; } .tpl-shot { border-left: 0; border-bottom: 1px solid var(--line); } .tpl-copy { padding: 22px 20px 24px; } }
+@media (prefers-reduced-motion: reduce) { .tpl-links a, .tpl .open svg { transition: none; } }
 </style>
 </head>
 <body>
@@ -106,12 +123,32 @@ h2 { margin: 0; font: 700 40px/.92 var(--display); text-transform: uppercase; le
     <img class="mark" src="brand/wordmark-full-bone.png" width="640" height="214" alt="Texas Ranchers">
     <span class="eyebrow label">shop.ranchers.com &middot; homepage concepts &middot; ad landing pages</span>
     <h1>Shop Concepts</h1>
-    <p class="intro">Six homepage directions for the store, each with its own landing pages for the holiday ads. Every page is built from renders of the real merch, the official marks, the brand's type and textures, and the store's own titles, sizes and prices. Nothing on shop.ranchers.com has changed.</p>
+    <p class="intro">One landing-page template for every ad, and six homepage directions for the store, each with its own landing pages for the holiday ads. Every page is built from renders of the real merch, the official marks, the brand's type and textures, and the store's own titles, sizes and prices. Nothing on shop.ranchers.com has changed.</p>
   </div>
 </header>
 
 <main class="gutter">
   <div class="inner">
+    <section class="tpl" aria-labelledby="tpl-h">
+      <a class="tpl-shot" data-path="landing/index.html" href="landing/index.html" tabindex="-1" aria-hidden="true"><img src="thumbs/landing.webp" alt="" width="1200" height="750"></a>
+      <div class="tpl-copy">
+        <div class="meta"><span class="label k">Ad landing pages &middot; from the store audit</span><span class="status label">New</span></div>
+        <h2 id="tpl-h">One template, every ad</h2>
+        <p>A page for each of the seven motion ads, all from one template. The first phone screen holds the ad's hook, five angles and a 360 of the product, the price, colors, sizes and the add-to-cart button, with free shipping and returns right under it. Returning visitors get the short version. A new ad is one entry in a data file, not a new page.</p>
+        <div class="tpl-links">
+        <a class="label" data-path="landing/official-jersey/index.html?utm_source=concept_test&amp;utm_content=hook_a" href="landing/official-jersey/index.html?utm_source=concept_test&amp;utm_content=hook_a">Official Jersey <svg width="18" height="10" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg></a>
+        <a class="label" data-path="landing/four-colors/index.html?utm_source=concept_test&amp;utm_content=hook_a" href="landing/four-colors/index.html?utm_source=concept_test&amp;utm_content=hook_a">Four Colors <svg width="18" height="10" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg></a>
+        <a class="label" data-path="landing/build-the-fit/index.html?utm_source=concept_test&amp;utm_content=hook_a" href="landing/build-the-fit/index.html?utm_source=concept_test&amp;utm_content=hook_a">Build the Fit <svg width="18" height="10" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg></a>
+        <a class="label" data-path="landing/offseason/index.html?utm_source=concept_test&amp;utm_content=hook_a" href="landing/offseason/index.html?utm_source=concept_test&amp;utm_content=hook_a">Offseason <svg width="18" height="10" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg></a>
+        <a class="label" data-path="landing/stay-cold/index.html?utm_source=concept_test&amp;utm_content=hook_a" href="landing/stay-cold/index.html?utm_source=concept_test&amp;utm_content=hook_a">Stay Cold <svg width="18" height="10" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg></a>
+        <a class="label" data-path="landing/five-stars/index.html?utm_source=concept_test&amp;utm_content=hook_a" href="landing/five-stars/index.html?utm_source=concept_test&amp;utm_content=hook_a">Five Stars <svg width="18" height="10" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg></a>
+        <a class="label" data-path="landing/gift/index.html?utm_source=concept_test&amp;utm_content=hook_a" href="landing/gift/index.html?utm_source=concept_test&amp;utm_content=hook_a">Gift the Ranchers <svg width="18" height="10" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg></a>
+        </div>
+        <a class="open label" data-path="landing/index.html" href="landing/index.html">Every version, both hooks <svg width="22" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg></a>
+        <p class="ext" hidden>Opens on the public test site: it has too many files for this page.</p>
+      </div>
+    </section>
+
     <section class="grid" aria-label="Concepts">
       <a class="card" href="every-season/index.html">
         <div class="shot"><img src="thumbs/every-season.webp" alt="Every Season concept: a framed hero with a navy cap floating over the Offseason Windbreaker, one of six rotating pairings" width="1200" height="750"></div>
@@ -213,14 +250,14 @@ h2 { margin: 0; font: 700 40px/.92 var(--display); text-transform: uppercase; le
                 hook_b: ['Which color are you?', 'Texas heat.', 'Still shopping for your pickleball person?'] };
   var PUBLIC = 'https://calebgarrard-source.github.io/ranchers-shop-concepts/';
   var HERE = /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$|^$/.test(location.hostname);
-  function at(a, path) {   // Clubhouse is too big for the private artifact page: open it on the public test site there
-    if (!HERE && /^clubhouse\//.test(path)) { a.setAttribute('href', PUBLIC + path); a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
+  function at(a, path) {   // Clubhouse and the landing template are too big for the private artifact page: open them on the public test site there
+    if (!HERE && /^(clubhouse|landing)\//.test(path)) { a.setAttribute('href', PUBLIC + path); a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
     else a.setAttribute('href', path);
   }
   Array.prototype.forEach.call(document.querySelectorAll('a[data-path]'), function (a) {
     at(a, a.getAttribute('data-path'));
-    if (!HERE) Array.prototype.forEach.call(a.querySelectorAll('.ext'), function (n) { n.hidden = false; });
   });
+  if (!HERE) Array.prototype.forEach.call(document.querySelectorAll('.ext'), function (n) { n.hidden = false; });
   function val(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : null; }
   function update() {
     var aud = val('aud') || 'pro', hook = val('hook') || 'hook_a';
